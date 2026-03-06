@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DJI Cloud API Q&A Split View</title>
+  <style>
+    :root {
+      --card: #fff;
+      --text: #17202a;
+      --sub: #4b5563;
+      --border: #dbe2ea;
+      --brand: #0f766e;
+      --brand-2: #115e59;
+      --tab: #e8eef4;
+      --tab-active: #0f766e;
+      --tab-active-text: #fff;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #eafaf8, #f6f7fb 45%);
+      color: var(--text);
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 34px); }
+    .desc { margin: 0 0 12px; color: var(--sub); line-height: 1.65; }
+    .stats { margin: 0 0 16px; color: var(--sub); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--tab);
+      color: #243447;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tab-btn.active { background: var(--tab-active); color: var(--tab-active-text); border-color: var(--tab-active); }
+    .panel { display: none; gap: 12px; }
+    .panel.active { display: grid; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; }
+    .card h3 { margin: 0 0 10px; line-height: 1.4; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--sub); font-size: 13px; margin-bottom: 8px; }
+    .meta a { color: var(--brand); text-decoration: none; font-weight: 700; }
+    .meta a:hover { color: var(--brand-2); text-decoration: underline; }
+    code { background: #eef2f7; border-radius: 4px; padding: 1px 5px; }
+    details { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
+    summary { cursor: pointer; font-weight: 700; }
+    .content { margin-top: 8px; line-height: 1.65; word-break: break-word; }
+    .empty { color: #9aa3ad; font-style: italic; }
+    .foot { margin-top: 18px; color: var(--sub); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>DJI Cloud API Q&amp;A</h1>
+    <p class="desc">Split into two tabs. Items touching both topics appear in both tabs.</p>
+    <p class="stats">Total: <strong>17</strong>, 喊话器: <strong>12</strong>, 探照灯: <strong>6</strong></p>
+
+    <section class="tabs" role="tablist" aria-label="category">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-speaker" id="tab-speaker" data-tab="speaker">喊话器 (12)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-light" id="tab-light" data-tab="light">探照灯 (6)</button>
+    </section>
+
+    <section id="panel-speaker" class="panel active" role="tabpanel" aria-labelledby="tab-speaker">
+<article class="card">
+  <h3>1. 上云API如何识别喊话器</h3>
+  <div class="meta">
+    <span>Article ID: <code>54933668177049</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2026-02-06T06:35:25Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/54933668177049" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">目前只有机场上云支持接入喊话器并远程调用<br>机场1,2仅支持三方喊话器，机场3支持三方和dji官方喊话器<br>喊话器是否接入可以通过监听无人机state上报的psdk相关参数，若未上报相关参数，可以尝试重启飞机或者重新插拔喊话器</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>2. 上云API对接喊话器时序图</h3>
+  <div class="meta">
+    <span>Article ID: <code>24666651084825</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2026-01-27T08:28:59Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/24666651084825" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">暂无评论</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">1. `[author_id=10846325548]` `2026-01-27T08:28:59Z`<br><br>是否支持实时播放，就是边录制边播放？<br><br>2. `[author_id=13117713860249]` `2024-04-07T09:11:30Z`<br><br>请问每一次录音喊话都要先设置播放模式和音量，然后才speaker_audio_play_start吗？</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>3. M400支持喊话器吗</h3>
+  <div class="meta">
+    <span>Article ID: <code>53801117406617</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2025-12-30T09:43:23Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/53801117406617" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">M400不支持喊话器，pilot上云的设备都不支持PSDK等外接设备</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>4. 喊话器的work_mode和system_state字段详解</h3>
+  <div class="meta">
+    <span>Article ID: <code>52984517641113</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2025-12-03T03:26:11Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/52984517641113" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">work_mode :<br><br>|  <br>| 0X00<br>| TTS模式（负载）<br><br>|  <br>| 0X01<br>| 录音喊话模式<br><br>|  <br>| 0X02<br>| TTS模式（APP）<br><br>|  <br>| 0X03<br>| 对讲机模式（暂不支持）<br><br>|  <br>| 0X04<br>| 实时喊话模式（即录即播模式）<br><br>|  <br>| 0x05<br>| 边传边播模式<br><br>system_state:<br><br>|  <br>| 0X00<br>| 空闲中<br><br>|  <br>| 0X01<br>| 传输中<br><br>|  <br>| 0X02<br>| 播放中<br><br>|  <br>| 0X03<br>| 异常中<br><br>|  <br>| 0X04<br>| 文本转换中（仅针对于TTS）<br><br>|  <br>| 0X05<br>| 边传边播中</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>6. 喊话器功能中的psdk-ui资源包是什么？</h3>
+  <div class="meta">
+    <span>Article ID: <code>30234330191385</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2025-10-16T15:11:15Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/30234330191385" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">psdk-ui资源包是喊话器内部自带的，包含喊话器展示的一些图标信息。每个厂家通过PSDK实现的喊话器，可以提供不同的psdk-ui资源包。如：可以在psdk-ui资源包提供相关厂家的专有标识等。<br><br>- 无人机安装喊话器，并通过机场上云后，机场会请求云端获取资源上传凭证。<br><br>- 机场获取到上传凭证后，会上传到指定的对象存储中。<br><br>- 机场上传成功后，会通过psdk-ui资源包上传结果上报给云端。云端通过上报信息可以从对象存储中获取到psdk-ui资源。</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">1. `[author_id=45172722154521]` `2025-10-16T15:11:15Z`<br><br>上云通过 psdk控制喊话器，网关是不是必须是机场，遥控器可以吗</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>8. drc_speaker_tts_set中volume和drc_speaker_play_volume_set中的play_volume 有什么区别？</h3>
+  <div class="meta">
+    <span>Article ID: <code>49783118350233</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2025-08-14T04:27:23Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/49783118350233-drc-speaker-tts-set%E4%B8%ADvolume%E5%92%8Cdrc-speaker-play-volume-set%E4%B8%AD%E7%9A%84play-volume-%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">tts设置的是tts文本转换的参数配置，drc_speaker_play_volume_set是配置的喊话器的播放音量</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>12. 上云psdk功能模块和远程控制模块里的喊话器功能有什么区别？</h3>
+  <div class="meta">
+    <span>Article ID: <code>44419059127705</code></span>
+    <span>Section: <code>上云API开发须知</code></span>
+    <span>Updated: <code>2025-07-01T03:06:49Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/44419059127705" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">psdk功能模块：支持在普通链路使用，无需进入drc链路（大疆自研和三方协议都支持）<br>远程控制模块：topic里带drc和以drc为前缀的method都需要进入drc链路调用，优点在于响应更快（仅大疆设备支持）</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">1. `[author_id=18298338310681]` `2025-07-01T03:06:49Z`<br><br>那psdk功能,, 是可以在航线飞行过程中使用,<br>远程控制模块的,在进入drc是否必须暂停航线飞行, 再控制?</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>13. 关于机场3在远程控制模块内的喊话器和探照灯使用</h3>
+  <div class="meta">
+    <span>Article ID: <code>44380853318937</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2025-05-16T07:11:39Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/44380853318937" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">1.seq需要遵循递增的规则<br><br>2.无需连续下发，单次触发即可<br><br>3.需要进入drc链路才能下发<br><br>4.大疆自带探照灯的group恒为0<br><br>5.喊话器文件名最大为32字符<br><br>6.大疆喊话器可以使用psdk功能模块和远程控制模块的喊话器API，三方喊话器只能使用psdk功能模块的API<br><br>7.md5要求32个字符</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">1. `[author_id=39941549854489]` `2025-05-16T07:11:39Z`<br><br>三方探照灯使用哪个模块的api可以接入？</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>14. 上云API无法使用喊话器怎么排查</h3>
+  <div class="meta">
+    <span>Article ID: <code>39517005434265</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2024-12-13T08:25:01Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/39517005434265" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">1.PSDK版本问题：上云使用喊话器要求PSDK3.6及以上<br><br>2.音量问题：调用speaker_play_volume_set将音量调到最大<br><br>3.文件问题：上云目前只支持文本格式和PCM文件（文本字符限制：1000个字符（汉字算一个字符），pcm最大3min）<br><br>4.喊话器问题：咨询喊话器商家是否支持以上两种格式进行播放<br><br>5.网络问题：网络不稳定导致接口丢包</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>15. 上云API支持喊话器，psdk_index的命名规则是什么？</h3>
+  <div class="meta">
+    <span>Article ID: <code>24666752048793</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2024-08-24T02:41:32Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/24666752048793" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">psdk_index对应产品支持中的gimbalindex。</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>16. 上云API-开始播放TTS文本-参数说明</h3>
+  <div class="meta">
+    <span>Article ID: <code>24934041345561</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2023-11-07T12:32:56Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/24934041345561" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">文件名就是一个字符串，没有路径后缀，只是一个标识的字段。<br><br>MD5只和文本内容有关(和文件名无关)</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>17. 上云API 1.7支持哪些喊话器</h3>
+  <div class="meta">
+    <span>Article ID: <code>23437942309529</code></span>
+    <span>Section: <code>其他</code></span>
+    <span>Updated: <code>2023-09-27T09:00:23Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/23437942309529" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">只要第三方喊话器支持PSDK并升级到PSDK3.6就可以支持。</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+</section>
+    <section id="panel-light" class="panel" role="tabpanel" aria-labelledby="tab-light">
+<article class="card">
+  <h3>5. 上云如何接入机场3的大疆探照灯</h3>
+  <div class="meta">
+    <span>Article ID: <code>45298845605145</code></span>
+    <span>Section: <code>机场上云常见问题及排障方案</code></span>
+    <span>Updated: <code>2025-11-21T09:31:43Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/45298845605145" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">目前探照灯的使用需要进入drc链路<br><br>1.调用drc_mode_enter进入指令飞行控制模式<br><br>2.成功进入指令飞行模式后，需要以1hz的频率持续下发heart_beat维持drc连接<br><br> <br><br>探照灯功能需要drc链路稳定，可以监听thing/product/{gateway_sn}/drc/up看高频osd是否有在持续上报，持续上报说明drc链路稳定。<br><br>也可以跳转下面文档排查drc链路是否稳定：怎么判断DRC链接状态<br><br> <br><br> <br><br>3.监听drc_psdk_state_info获取psdk状态信息上报，拿到探照灯的psdk_index（drc_psdk_state_info这个报文在连上drc，会立即上报一次，也可以通过drc_initial_state_subscribe主动获取）<br><br> <br><br>4.调用drc_light_mode_set设置探照灯模式</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">1. `[author_id=37224926899225]` `2025-11-21T09:31:43Z`<br><br>thing/product/{gateway_sn}/events 是第三方负载的<br><br>/drc/up是大疆官方负载<br><br>2. `[author_id=29809825344025]` `2025-04-14T09:07:47Z`<br><br>你好，你们上云api文档中，关于psdk信息的上报写的主题都是thing/product/{gateway_sn}/events，我看你这个帖子里面用的又是/drc/up，所以哪个是准确的</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>7. 机场3 探照灯的 左右微调功能</h3>
+  <div class="meta">
+    <span>Article ID: <code>50166864785305</code></span>
+    <span>Section: <code>上云API 系列文档</code></span>
+    <span>Updated: <code>2025-08-27T09:39:05Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/50166864785305" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">Q：我在进行探照灯的左右微调功能的时候，调整数据时发现，设置的值与我预期的效果是不符的，例如，当前的右侧值为0.1，我发送一个 0 的信令，saved参数为保存true,但值不会发生变化，我在发送一个0.9的信令，值又会变成2.8，请问具体的操作流程正确是怎样的？saved的使用场景是怎样的？<br>A：逻辑; saved的作用，是生效出发条件，防止用户频繁点击后写探照灯flash，输入的left_value（0.9）是步长，即要加多少，最后saved，即累积计算完写到flash里<br>返回2.8 是天空返回值的，按照这个逻辑，跳变到2.8 不合理，第一个合理<br> <br>因为0.1+0=0.1，没有改变是对的。2.8这个需确认在下发之前是不是1.9了</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>9. 机场3 探照灯的 左右微调功能</h3>
+  <div class="meta">
+    <span>Article ID: <code>49378481637529</code></span>
+    <span>Section: <code>指令飞行</code></span>
+    <span>Updated: <code>2025-07-31T09:34:39Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/49378481637529" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">例如，当前的右侧值为0.1，我发送一个 0 的信令，saved参数为保存true,但值不会发生变化。发送一个0.9的信令，值会变成1<br>探照灯的左右微调功能逻辑; saved的作用，是生效出发条件，防止用户频繁点击后写探照灯flash，输入的left_value（0.9）是步长，即要加多少，最后saved，即累积计算完写到flash里</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>10. 探照灯drc_light_fine_tuning_set中的saved作用</h3>
+  <div class="meta">
+    <span>Article ID: <code>49167232456985</code></span>
+    <span>Section: <code>远程控制</code></span>
+    <span>Updated: <code>2025-07-24T07:17:16Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/49167232456985" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">作用是否把当前设置保存为持久配置。<br>saved: false 当前飞行中生效，重启后失效 <br>saved: true 保存设置，设备下次重启也按此运行</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>11. 机场2代是否支持LP20探照灯？</h3>
+  <div class="meta">
+    <span>Article ID: <code>48997477301785</code></span>
+    <span>Section: <code>设备管理</code></span>
+    <span>Updated: <code>2025-07-18T11:02:45Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/48997477301785" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">机场2代暂时不支持接入探照灯。</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">暂无评论</div>
+  </details>
+</article>
+
+
+<article class="card">
+  <h3>13. 关于机场3在远程控制模块内的喊话器和探照灯使用</h3>
+  <div class="meta">
+    <span>Article ID: <code>44380853318937</code></span>
+    <span>Section: <code>上云API对接PSDK</code></span>
+    <span>Updated: <code>2025-05-16T07:11:39Z</code></span>
+    <a href="https://sdk-forum.dji.net/hc/zh-cn/articles/44380853318937" target="_blank" rel="noopener noreferrer">Open Source</a>
+  </div>
+  <details open>
+    <summary>Body</summary>
+    <div class="content">1.seq需要遵循递增的规则<br><br>2.无需连续下发，单次触发即可<br><br>3.需要进入drc链路才能下发<br><br>4.大疆自带探照灯的group恒为0<br><br>5.喊话器文件名最大为32字符<br><br>6.大疆喊话器可以使用psdk功能模块和远程控制模块的喊话器API，三方喊话器只能使用psdk功能模块的API<br><br>7.md5要求32个字符</div>
+  </details>
+  <details>
+    <summary>Comments</summary>
+    <div class="content">1. `[author_id=39941549854489]` `2025-05-16T07:11:39Z`<br><br>三方探照灯使用哪个模块的api可以接入？</div>
+  </details>
+</article>
+</section>
+
+    <p class="foot">Generated: 2026-03-06 (UTC)</p>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    function switchTab(name) {
+      buttons.forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(panel => panel.classList.toggle('active', panel.id === `panel-${name}`));
+    }
+    buttons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  </script>
+</body>
+</html>
